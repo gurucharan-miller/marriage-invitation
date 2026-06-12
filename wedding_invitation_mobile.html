@@ -1,0 +1,299 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ivory:#FAF6F0;--blush:#E8C4B2;--rose:#C0626B;
+  --burgundy:#7B2D35;--gold:#C9A96E;--gold-lt:#E8D5A3;
+  --sage:#6B8F71;--deep:#1C1410;--muted:#7A6860;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes petal{
+  0%{transform:translateY(-30px) rotate(0deg) scale(1);opacity:0}
+  8%{opacity:.9}
+  85%{opacity:.5}
+  100%{transform:translateY(102vh) rotate(640deg) scale(.7);opacity:0}
+}
+
+body{
+  background:radial-gradient(ellipse at top,#2a0f0a 0%,#1a0608 60%,#0d0306 100%);
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:24px 12px 40px;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  overflow-x:hidden;
+}
+
+/* ── Petals ── */
+.petal{position:fixed;top:-30px;border-radius:0 70% 0 70%;opacity:0;pointer-events:none;z-index:0;animation:petal linear infinite}
+.p1{left:4%; width:11px;height:14px;background:#E8C4B2;animation-duration:10s;animation-delay:0s}
+.p2{left:18%;width:8px; height:11px;background:#C0626B;animation-duration:13s;animation-delay:2.5s}
+.p3{left:34%;width:12px;height:15px;background:#C9A96E;animation-duration:9s; animation-delay:5s}
+.p4{left:52%;width:9px; height:12px;background:#E8C4B2;animation-duration:14s;animation-delay:1s}
+.p5{left:67%;width:11px;height:14px;background:#C0626B;animation-duration:11s;animation-delay:3.5s}
+.p6{left:80%;width:10px;height:13px;background:#E8D5A3;animation-duration:8s; animation-delay:7s}
+.p7{left:91%;width:8px; height:10px;background:#C0626B;animation-duration:12s;animation-delay:0.5s}
+
+/* ── Card shell ── */
+.card{
+  position:relative;z-index:1;
+  width:100%;max-width:420px;
+  background:var(--ivory);
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--gold),0 0 0 5px #1a0f0a,0 0 0 6px var(--gold),0 32px 64px rgba(0,0,0,.7);
+  animation:fadeUp .85s ease both;
+}
+
+/* ── Banner ── */
+.banner{
+  background:linear-gradient(145deg,#6a2028 0%,#8e2e38 45%,#6a2028 100%);
+  padding:28px 24px 22px;text-align:center;position:relative;overflow:hidden;
+}
+.banner::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 16px,rgba(201,169,110,.07) 16px,rgba(201,169,110,.07) 32px);
+}
+.banner-kural{
+  font-size:10px;letter-spacing:3px;color:var(--gold-lt);opacity:.7;
+  font-family:'Cinzel',serif;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1;
+}
+.banner-label{
+  font-size:10px;letter-spacing:3.5px;color:var(--blush);opacity:.85;
+  font-family:'Cinzel',serif;text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1;
+}
+.banner-title{
+  font-family:'Cinzel',serif;font-size:32px;font-weight:600;
+  color:var(--gold);letter-spacing:3px;line-height:1.1;
+  animation:shimmer 3s ease-in-out infinite;position:relative;z-index:1;
+}
+.banner-sub{font-size:13px;color:var(--blush);margin-top:8px;font-style:italic;letter-spacing:1px;position:relative;z-index:1}
+
+/* ── Ornament bar ── */
+.ornament{display:flex;align-items:center;gap:10px;padding:14px 24px;background:#fff9f4}
+.o-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.o-sym{color:var(--gold);font-size:22px;line-height:1}
+
+/* ── Body ── */
+.body{padding:0 22px 28px;background:var(--ivory)}
+
+/* ── Blessing ── */
+.blessing{text-align:center;margin-bottom:20px;animation:fadeUp .9s .15s ease both}
+.bl-top{font-size:11px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;font-family:'Cinzel',serif}
+.bl-text{font-size:16px;color:var(--burgundy);font-style:italic;line-height:1.7}
+
+/* ── Couple block ── */
+.couple{
+  border:1px solid var(--gold-lt);border-radius:4px;
+  background:#fff;margin:20px 0;overflow:hidden;
+  animation:fadeUp .9s .3s ease both;
+}
+.groom,.bride{text-align:center;padding:20px 16px}
+.groom{border-bottom:1px solid var(--gold-lt)}
+.role-label{
+  display:block;font-family:'Cinzel',serif;font-size:8px;
+  letter-spacing:3px;color:var(--sage);text-transform:uppercase;margin-bottom:10px;
+}
+.person-name{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--burgundy);line-height:1.15}
+.person-en{font-size:13px;color:var(--muted);font-style:italic;margin-top:4px}
+.person-qual{font-size:12px;color:var(--rose);margin-top:6px;font-family:'Cinzel',serif;letter-spacing:1px}
+.person-village{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6;font-style:italic}
+
+.ampersand-wrap{
+  text-align:center;padding:8px 0;
+  border-top:1px solid var(--gold-lt);border-bottom:1px solid var(--gold-lt);
+  background:linear-gradient(to right,var(--ivory),#fff9f4,var(--ivory));
+}
+.ampersand{font-family:'Playfair Display',serif;font-size:44px;color:var(--gold);line-height:1;animation:shimmer 4s ease-in-out infinite}
+
+/* ── Mini ornament ── */
+.mini-orn{display:flex;align-items:center;gap:8px;padding:10px 0 18px;background:transparent}
+.mini-orn .o-line{background:linear-gradient(to right,transparent,var(--gold-lt),transparent)}
+.mini-sym{color:var(--gold);font-size:15px}
+
+/* ── Details grid ── */
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;animation:fadeUp .9s .45s ease both}
+.d-card{
+  background:#fff;border:1px solid var(--gold-lt);border-radius:4px;
+  padding:16px 12px;text-align:center;position:relative;
+}
+.d-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--rose),var(--gold))}
+.d-icon{font-size:20px;margin-bottom:8px;display:block;line-height:1}
+.d-label{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:5px}
+.d-value{font-size:17px;color:var(--deep);font-weight:600;line-height:1.3}
+.d-sub{font-size:11.5px;color:var(--muted);margin-top:3px;font-style:italic}
+
+/* ── Venue ── */
+.venue{
+  background:#fff;border:1px solid var(--gold-lt);border-radius:4px;
+  padding:18px 18px;text-align:center;position:relative;
+  margin-bottom:20px;animation:fadeUp .9s .55s ease both;
+}
+.venue::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),var(--rose),var(--gold))}
+.venue-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--burgundy);font-weight:700;line-height:1.4;margin-top:8px}
+.venue-ta{font-size:14.5px;color:var(--burgundy);margin-top:4px;font-style:italic;opacity:.85}
+.venue-addr{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}
+
+/* ── Families ── */
+.families{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;animation:fadeUp .9s .65s ease both}
+.fam{
+  background:linear-gradient(160deg,#fff 0%,#fdf6ef 100%);
+  border:1px solid var(--gold-lt);border-radius:4px;padding:16px 16px;
+}
+.fam-side{
+  display:block;font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;
+  color:var(--sage);text-transform:uppercase;
+  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--gold-lt);
+}
+.fp{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(232,213,163,.4)}
+.fp:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.fp-name{font-size:14px;font-weight:600;color:var(--deep);line-height:1.35}
+.fp-detail{font-size:12px;color:var(--muted);line-height:1.5;font-style:italic}
+.fp-hi{font-size:14px;font-weight:700;color:var(--burgundy);line-height:1.35}
+.fp-phone{font-size:12px;color:var(--rose);margin-top:4px;font-family:'Cinzel',serif;letter-spacing:.5px}
+
+/* ── Footer ── */
+.footer{text-align:center;border-top:1px solid var(--gold-lt);padding-top:20px;animation:fadeUp .9s .8s ease both}
+.footer-msg{font-size:15px;color:var(--burgundy);font-style:italic;line-height:1.8;margin-bottom:14px}
+.footer-bottom{font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+</style>
+
+<div class="petal p1"></div>
+<div class="petal p2"></div>
+<div class="petal p3"></div>
+<div class="petal p4"></div>
+<div class="petal p5"></div>
+<div class="petal p6"></div>
+<div class="petal p7"></div>
+
+<div class="card">
+
+  <div class="banner">
+    <div class="banner-kural">பிறப்பொக்கும் எல்லா உயிர்க்கும்</div>
+    <div class="banner-label">Wedding Invitation &nbsp;·&nbsp; திருமண அழைப்பிதழ்</div>
+    <div class="banner-title">திருமணம்</div>
+    <div class="banner-sub">With Joy &amp; Blessings, We Invite You</div>
+  </div>
+
+  <div class="ornament">
+    <div class="o-line"></div>
+    <div class="o-sym">✦</div>
+    <div class="o-sym" style="font-size:24px;">🪷</div>
+    <div class="o-sym">✦</div>
+    <div class="o-line"></div>
+  </div>
+
+  <div class="body">
+
+    <div class="blessing">
+      <div class="bl-top">குல தெய்வ அருளால்</div>
+      <div class="bl-text">
+        இறைவன் அருளாலும் பெரியோர் ஆசியாலும்<br>
+        இவ்விருவரின் திருமணம் நடைபெறுகிறது
+      </div>
+    </div>
+
+    <div class="couple">
+      <div class="groom">
+        <span class="role-label">மணமகன் &nbsp;·&nbsp; Groom</span>
+        <div class="person-name">E. குமரேசன்</div>
+        <div class="person-en">E. Kumaresan</div>
+        <div class="person-qual">M.A.</div>
+        <div class="person-village">முதலைப்பட்டி கிராமம்<br>குளித்தலை தாலுகா, கரூர் மாவட்டம்</div>
+      </div>
+      <div class="ampersand-wrap">
+        <div class="ampersand">&amp;</div>
+      </div>
+      <div class="bride">
+        <span class="role-label">மணமகள் &nbsp;·&nbsp; Bride</span>
+        <div class="person-name">M. ராஜேஸ்வரி</div>
+        <div class="person-en">M. Rajeswari</div>
+        <div class="person-qual">M.Sc.</div>
+        <div class="person-village">குளித்தலை தாலுகா<br>கரூர் மாவட்டம்</div>
+      </div>
+    </div>
+
+    <div class="mini-orn">
+      <div class="o-line"></div>
+      <div class="mini-sym">❧</div>
+      <div class="o-line"></div>
+    </div>
+
+    <div class="details-grid">
+      <div class="d-card">
+        <span class="d-icon">📅</span>
+        <span class="d-label">Date &nbsp;·&nbsp; நாள்</span>
+        <div class="d-value">18 June 2026</div>
+        <div class="d-sub">வியாழக்கிழமை · Thursday</div>
+      </div>
+      <div class="d-card">
+        <span class="d-icon">🕙</span>
+        <span class="d-label">Time &nbsp;·&nbsp; நேரம்</span>
+        <div class="d-value">10:30 AM</div>
+        <div class="d-sub">காலை 12:00 மணிக்குள்</div>
+      </div>
+    </div>
+
+    <div class="venue">
+      <span class="d-label">Venue &nbsp;·&nbsp; திருமண இடம்</span>
+      <div style="font-size:22px;margin-top:4px;">🛕</div>
+      <div class="venue-name">Sree Ellaiyamman Temple Sannidhi</div>
+      <div class="venue-ta">ஸ்ரீ எல்லையம்மன் கோவில் சன்னதியில்</div>
+      <div class="venue-addr">சேப்ளாப்பட்டி &nbsp;·&nbsp; Chepplapatti, Tamil Nadu</div>
+    </div>
+
+    <div class="families">
+
+      <div class="fam">
+        <span class="fam-side">🌸 Bride's Family</span>
+        <div class="fp">
+          <div class="fp-name">P. முத்து – பத்மா</div>
+          <div class="fp-detail">P. Muthu – Padma</div>
+        </div>
+        <div class="fp">
+          <div class="fp-name">M. தேவகி B.Sc., Nursing</div>
+          <div class="fp-detail">KMC Hospital</div>
+        </div>
+        <div class="fp">
+          <div class="fp-hi">M. குருச்சரன் B.Tech., (Hons)</div>
+          <div class="fp-detail">M. Gurucharan</div>
+        </div>
+        <div class="fp">
+          <div class="fp-name">P. பாலசுப்பிரமணியன்</div>
+          <div class="fp-detail">பச்சாம்பேட்டை · Pachampettai</div>
+          <div class="fp-phone">📞 9655131255</div>
+        </div>
+      </div>
+
+      <div class="fam">
+        <span class="fam-side">🌸 Groom's Family</span>
+        <div class="fp">
+          <div class="fp-name">V. ஏழுமலை – வீராயி</div>
+          <div class="fp-detail">V. Ezhumalai – Veerayi</div>
+        </div>
+        <div class="fp">
+          <div class="fp-name">Dr. E. ரமேஷ் M.B.B.S.</div>
+          <div class="fp-detail">Dr. E. Ramesh M.B.B.S.</div>
+        </div>
+        <div class="fp">
+          <div class="fp-name">Dr. S. ஜனனி M.B.B.S.</div>
+          <div class="fp-detail">Dr. S. Janani M.B.B.S.</div>
+          <div class="fp-phone">📞 9585367961<br>📞 8098930269</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="footer-msg">
+        தங்களின் வருகை எங்களுக்கு மிகவும் மகிழ்ச்சி அளிக்கும்.<br>
+        <em>Your gracious presence is our greatest blessing.</em>
+      </div>
+      <div class="footer-bottom">✦ &nbsp; வாழ்க வளமுடன் &nbsp; ✦</div>
+    </div>
+
+  </div>
+</div>
